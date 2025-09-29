@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Profile - Public Welfare Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Additional officer profile styles if needed */
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title"><a href="officer.html" style="text-decoration:none;">Officer Dashboard</a></h1>
+            <div class="nav-links">
+                <a href="officer.html" class="nav-link">Dashboard</a>
+                <a href="officer-profile.html" class="nav-link">Profile</a>
+                <button id="logoutBtn" class="nav-link logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Officer Profile</h1>
+                <p>View and update your officer information</p>
+            </div>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <h2>Personal Information</h2>
+                    <form id="officerProfileForm" class="profile-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Role</label>
+                            <input type="text" id="role" name="role" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="verified">Verification Status</label>
+                            <input type="text" id="verified" name="verified" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="registrationDate">Registration Date</label>
+                            <input type="text" id="registrationDate" name="registrationDate" readonly>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+                <div class="profile-actions">
+                    <div class="action-card">
+                        <h3>Officer Statistics</h3>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <span class="stat-number" id="totalReviewed">0</span>
+                                <span class="stat-label">Applications Reviewed</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="totalApproved">0</span>
+                                <span class="stat-label">Applications Approved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Public Welfare Scheme Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOfficerProfile();
+            setupOfficerProfileForm();
+        });
+
+        async function loadOfficerProfile() {
+            currentUser = await getCurrentUser();
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const uid = currentUser.uid || localStorage.getItem('uid');
+            if (!uid) return;
+            const snapshot = await db.ref('users/' + uid).once('value');
+            const userData = snapshot.val();
+            if (userData) {
+                document.getElementById('name').value = userData.name || '';
+                document.getElementById('email').value = userData.email || '';
+                document.getElementById('phone').value = userData.phone || '';
+                document.getElementById('role').value = userData.role || '';
+                document.getElementById('verified').value = userData.verified ? 'Verified' : 'Pending';
+                document.getElementById('registrationDate').value = userData.createdAt ?
+                    new Date(userData.createdAt).toLocaleDateString() : '';
+                loadOfficerStats(uid);
+            }
+        }
+
+        async function loadOfficerStats(uid) {
+            // Count applications reviewed and approved by this officer
+            // This assumes applications have a 'reviewedBy' or 'approvedBy' field set to officer UID
+            let reviewed = 0, approved = 0;
+            const appsSnapshot = await db.ref('applications').once('value');
+            const apps = appsSnapshot.val() || {};
+            Object.values(apps).forEach(app => {
+                if (app.reviewedBy === uid) reviewed++;
+                if (app.approvedBy === uid) approved++;
+            });
+            document.getElementById('totalReviewed').textContent = reviewed;
+            document.getElementById('totalApproved').textContent = approved;
+        }
+
+        function setupOfficerProfileForm() {
+            const form = document.getElementById('officerProfileForm');
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const uid = currentUser && currentUser.uid ? currentUser.uid : localStorage.getItem('uid');
+                if (!uid) return;
+                const formData = new FormData(form);
+                const profileData = {
+                    name: formData.get('name'),
+                    phone: formData.get('phone'),
+                    updatedAt: Date.now()
+                };
+                try {
+                    await db.ref('users/' + uid).update(profileData);
+                    alert('Profile updated successfully!');
+                } catch (error) {
+                    alert('Error updating profile. Please try again.');
+                }
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(26, 26, 46, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(26, 26, 46, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>

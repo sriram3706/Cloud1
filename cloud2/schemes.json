@@ -1,0 +1,661 @@
+{
+  "schemes": {
+    "pradhan_mantri_awas_yojana": {
+      "id": "pradhan_mantri_awas_yojana",
+      "name": "Pradhan Mantri Awas Yojana",
+      "category": "housing",
+      "description": "Housing scheme for economically weaker sections to provide affordable housing",
+      "eligibility": "Annual income below ₹6 lakh, no existing house ownership",
+      "benefits": "Subsidized housing loan, direct benefit transfer",
+      "documents": ["Aadhar Card", "Income Certificate", "Bank Statement", "Property Documents"]
+    },
+    "ayushman_bharat_scheme": {
+      "id": "ayushman_bharat_scheme",
+      "name": "Ayushman Bharat Scheme",
+      "category": "healthcare",
+      "description": "National health protection scheme providing health insurance coverage",
+      "eligibility": "Families as per SECC database, BPL families",
+      "benefits": "Health insurance up to ₹5 lakh per family per year",
+      "documents": ["Aadhar Card", "Ration Card", "Income Certificate", "Medical Records"]
+    },
+    "pm_kisan_samman_nidhi": {
+      "id": "pm_kisan_samman_nidhi",
+      "name": "PM Kisan Samman Nidhi",
+      "category": "agriculture",
+      "description": "Income support scheme for farmers",
+      "eligibility": "Small and marginal farmers with cultivable land",
+      "benefits": "₹6,000 per year in three installments",
+      "documents": ["Aadhar Card", "Land Records", "Bank Details", "Voter ID"]
+    },
+    "beti_bachao_beti_padhao": {
+      "id": "beti_bachao_beti_padhao",
+      "name": "Beti Bachao Beti Padhao",
+      "category": "education",
+      "description": "Scheme for girl child education and empowerment",
+      "eligibility": "Girl children from economically disadvantaged families",
+      "benefits": "Educational scholarships, skill development programs",
+      "documents": ["Birth Certificate", "Aadhar Card", "Income Certificate", "School Records"]
+    },
+    "mahatma_gandhi_nrega": {
+      "id": "mahatma_gandhi_nrega",
+      "name": "Mahatma Gandhi NREGA",
+      "category": "employment",
+      "description": "Rural employment guarantee scheme",
+      "eligibility": "Rural households willing to do manual work",
+      "benefits": "Guaranteed 100 days of employment per year",
+      "documents": ["Aadhar Card", "Job Card", "Bank Details", "Address Proof"]
+    },
+    "jan_dhan_yojana": {
+      "id": "jan_dhan_yojana",
+      "name": "Pradhan Mantri Jan Dhan Yojana",
+      "category": "financial_inclusion",
+      "description": "Financial inclusion program for banking the unbanked",
+      "eligibility": "All Indian citizens above 10 years",
+      "benefits": "Zero balance bank account, RuPay debit card, insurance coverage",
+      "documents": ["Aadhar Card", "Address Proof", "Photograph"]
+    },
+    "sukanya_samriddhi_yojana": {
+      "id": "sukanya_samriddhi_yojana",
+      "name": "Sukanya Samriddhi Yojana",
+      "category": "savings",
+      "description": "Small deposit scheme for girl child",
+      "eligibility": "Girl child below 10 years of age",
+      "benefits": "High interest rate, tax benefits, long-term savings",
+      "documents": ["Birth Certificate", "Aadhar Card", "Guardian's ID", "Address Proof"]
+    },
+    "mid_day_meal_scheme": {
+      "id": "mid_day_meal_scheme",
+      "name": "Mid Day Meal Scheme",
+      "category": "education",
+      "description": "School meal program for nutritional support",
+      "eligibility": "Students in government and aided schools",
+      "benefits": "Free nutritious meals, improved enrollment",
+      "documents": ["School Enrollment Certificate", "Aadhar Card"]
+    },
+    "national_pension_scheme": {
+      "id": "national_pension_scheme",
+      "name": "National Pension Scheme",
+      "category": "pension",
+      "description": "Retirement savings scheme for all citizens",
+      "eligibility": "Indian citizens aged 18-70 years",
+      "benefits": "Market-linked returns, tax benefits, retirement corpus",
+      "documents": ["Aadhar Card", "PAN Card", "Bank Details", "Address Proof"]
+    },
+    "atal_pension_yojana": {
+      "id": "atal_pension_yojana",
+      "name": "Atal Pension Yojana",
+      "category": "pension",
+      "description": "Guaranteed pension scheme for unorganized sector",
+      "eligibility": "Age 18-40 years, not income tax payer",
+      "benefits": "Guaranteed monthly pension of ₹1,000-5,000",
+      "documents": ["Aadhar Card", "Bank Account Details", "Mobile Number"]
+    },
+    "swachh_bharat_mission": {
+      "id": "swachh_bharat_mission",
+      "name": "Swachh Bharat Mission",
+      "category": "sanitation",
+      "description": "Cleanliness and sanitation campaign",
+      "eligibility": "All households without toilet facility",
+      "benefits": "Financial assistance for toilet construction",
+      "documents": ["Aadhar Card", "BPL Certificate", "Address Proof"]
+    },
+    "ujjwala_yojana": {
+      "id": "ujjwala_yojana",
+      "name": "Pradhan Mantri Ujjwala Yojana",
+      "category": "energy",
+      "description": "Free LPG connection for BPL families",
+      "eligibility": "Women from BPL families",
+      "benefits": "Free LPG connection, deposit-free cylinder",
+      "documents": ["BPL Certificate", "Aadhar Card", "Bank Details", "Address Proof"]
+    },
+    "skill_india_mission": {
+      "id": "skill_india_mission",
+      "name": "Skill India Mission",
+      "category": "skill_development",
+      "description": "Skill development program for youth",
+      "eligibility": "Youth aged 15-35 years",
+      "benefits": "Free skill training, certification, job placement",
+      "documents": ["Aadhar Card", "Educational Certificates", "Bank Details"]
+    },
+    "digital_india_programme": {
+      "id": "digital_india_programme",
+      "name": "Digital India Programme",
+      "category": "technology",
+      "description": "Digital infrastructure development program",
+      "eligibility": "All citizens and institutions",
+      "benefits": "Digital services, broadband connectivity, digital literacy",
+      "documents": ["Aadhar Card", "Address Proof"]
+    },
+    "pradhan_mantri_mudra_yojana": {
+      "id": "pradhan_mantri_mudra_yojana",
+      "name": "Pradhan Mantri Mudra Yojana",
+      "category": "micro_finance",
+      "description": "Micro-finance scheme for small businesses",
+      "eligibility": "Non-corporate, non-farm small businesses",
+      "benefits": "Collateral-free loans up to ₹10 lakh",
+      "documents": ["Aadhar Card", "Business Plan", "Bank Statements", "Address Proof"]
+    },
+    "stand_up_india_scheme": {
+      "id": "stand_up_india_scheme",
+      "name": "Stand Up India Scheme",
+      "category": "entrepreneurship",
+      "description": "Entrepreneurship support for SC/ST and women",
+      "eligibility": "SC/ST and women entrepreneurs",
+      "benefits": "Bank loans between ₹10 lakh to ₹1 crore",
+      "documents": ["Caste Certificate", "Aadhar Card", "Business Plan", "Educational Certificates"]
+    },
+    "startup_india_initiative": {
+      "id": "startup_india_initiative",
+      "name": "Startup India Initiative",
+      "category": "entrepreneurship",
+      "description": "Support ecosystem for startups",
+      "eligibility": "Innovative startups incorporated in India",
+      "benefits": "Tax benefits, fast-track patent examination, funding support",
+      "documents": ["Certificate of Incorporation", "Business Plan", "PAN Card"]
+    },
+    "make_in_india_programme": {
+      "id": "make_in_india_programme",
+      "name": "Make in India Programme",
+      "category": "manufacturing",
+      "description": "Manufacturing promotion initiative",
+      "eligibility": "Manufacturing companies and investors",
+      "benefits": "Investment facilitation, policy support, infrastructure development",
+      "documents": ["Business Registration", "Investment Proposal", "Compliance Certificates"]
+    },
+    "national_rural_health_mission": {
+      "id": "national_rural_health_mission",
+      "name": "National Rural Health Mission",
+      "category": "healthcare",
+      "description": "Rural healthcare improvement program",
+      "eligibility": "Rural population, especially vulnerable groups",
+      "benefits": "Improved healthcare access, maternal health services",
+      "documents": ["Aadhar Card", "BPL Certificate", "Medical Records"]
+    },
+    "rashtriya_swasthya_bima_yojana": {
+      "id": "rashtriya_swasthya_bima_yojana",
+      "name": "Rashtriya Swasthya Bima Yojana",
+      "category": "healthcare",
+      "description": "Health insurance for BPL families",
+      "eligibility": "BPL families as per SECC data",
+      "benefits": "Health insurance coverage up to ₹30,000",
+      "documents": ["BPL Certificate", "Aadhar Card", "Ration Card"]
+    },
+    "janani_suraksha_yojana": {
+      "id": "janani_suraksha_yojana",
+      "name": "Janani Suraksha Yojana",
+      "category": "maternal_health",
+      "description": "Safe motherhood intervention program",
+      "eligibility": "Pregnant women from BPL families",
+      "benefits": "Cash assistance for institutional delivery",
+      "documents": ["BPL Certificate", "Pregnancy Certificate", "Aadhar Card"]
+    },
+    "national_food_security_act": {
+      "id": "national_food_security_act",
+      "name": "National Food Security Act",
+      "category": "food_security",
+      "description": "Food security legislation for subsidized grains",
+      "eligibility": "Priority and AAY families",
+      "benefits": "Subsidized food grains at ₹2-3 per kg",
+      "documents": ["Ration Card", "Aadhar Card", "Income Certificate"]
+    },
+    "public_distribution_system": {
+      "id": "public_distribution_system",
+      "name": "Public Distribution System",
+      "category": "food_security",
+      "description": "Food distribution system for subsidized essentials",
+      "eligibility": "BPL and APL families",
+      "benefits": "Subsidized rice, wheat, sugar, kerosene",
+      "documents": ["Ration Card", "Aadhar Card", "Address Proof"]
+    },
+    "anganwadi_services_scheme": {
+      "id": "anganwadi_services_scheme",
+      "name": "Anganwadi Services Scheme",
+      "category": "child_development",
+      "description": "Integrated child development services",
+      "eligibility": "Children 0-6 years, pregnant and lactating mothers",
+      "benefits": "Nutrition, health services, pre-school education",
+      "documents": ["Birth Certificate", "Aadhar Card", "Mother's ID"]
+    },
+    "integrated_child_development_services": {
+      "id": "integrated_child_development_services",
+      "name": "Integrated Child Development Services",
+      "category": "child_development",
+      "description": "Comprehensive child development program",
+      "eligibility": "Children under 6 years and mothers",
+      "benefits": "Nutrition, health, education, immunization",
+      "documents": ["Birth Certificate", "Aadhar Card", "Health Card"]
+    },
+    "sarva_shiksha_abhiyan": {
+      "id": "sarva_shiksha_abhiyan",
+      "name": "Sarva Shiksha Abhiyan",
+      "category": "education",
+      "description": "Universalization of elementary education",
+      "eligibility": "Children aged 6-14 years",
+      "benefits": "Free and compulsory education, infrastructure development",
+      "documents": ["Birth Certificate", "Aadhar Card", "Address Proof"]
+    },
+    "rashtriya_madhyamik_shiksha_abhiyan": {
+      "id": "rashtriya_madhyamik_shiksha_abhiyan",
+      "name": "Rashtriya Madhyamik Shiksha Abhiyan",
+      "category": "education",
+      "description": "Secondary education enhancement program",
+      "eligibility": "Students in secondary schools",
+      "benefits": "Quality secondary education, infrastructure development",
+      "documents": ["School Enrollment Certificate", "Aadhar Card"]
+    },
+    "national_means_cum_merit_scholarship": {
+      "id": "national_means_cum_merit_scholarship",
+      "name": "National Means-cum-Merit Scholarship",
+      "category": "education",
+      "description": "Merit scholarship for economically disadvantaged students",
+      "eligibility": "Class VIII students with good academic record",
+      "benefits": "Scholarship of ₹12,000 per annum",
+      "documents": ["Mark Sheets", "Income Certificate", "Aadhar Card"]
+    },
+    "pre_matric_scholarship_scheme": {
+      "id": "pre_matric_scholarship_scheme",
+      "name": "Pre-Matric Scholarship Scheme",
+      "category": "education",
+      "description": "Scholarship for SC/ST students",
+      "eligibility": "SC/ST students from class I to X",
+      "benefits": "Educational assistance and scholarship",
+      "documents": ["Caste Certificate", "School Certificate", "Income Certificate"]
+    },
+    "post_matric_scholarship_scheme": {
+      "id": "post_matric_scholarship_scheme",
+      "name": "Post-Matric Scholarship Scheme",
+      "category": "education",
+      "description": "Higher education scholarship for SC/ST",
+      "eligibility": "SC/ST students pursuing higher studies",
+      "benefits": "Tuition fee, maintenance allowance",
+      "documents": ["Caste Certificate", "Admission Receipt", "Income Certificate"]
+    },
+    "kanyashree_prakalpa": {
+      "id": "kanyashree_prakalpa",
+      "name": "Kanyashree Prakalpa",
+      "category": "girl_child",
+      "description": "Conditional cash transfer for girl child education",
+      "eligibility": "Girls aged 13-18 years in school/college",
+      "benefits": "Annual scholarship and one-time payment",
+      "documents": ["Birth Certificate", "School Certificate", "Bank Details"]
+    },
+    "ladli_laxmi_yojana": {
+      "id": "ladli_laxmi_yojana",
+      "name": "Ladli Laxmi Yojana",
+      "category": "girl_child",
+      "description": "Girl child welfare scheme",
+      "eligibility": "Girl child born in BPL families",
+      "benefits": "Financial assistance at different education levels",
+      "documents": ["Birth Certificate", "BPL Certificate", "Aadhar Card"]
+    },
+    "national_apprenticeship_promotion_scheme": {
+      "id": "national_apprenticeship_promotion_scheme",
+      "name": "National Apprenticeship Promotion Scheme",
+      "category": "skill_development",
+      "description": "Apprenticeship training promotion",
+      "eligibility": "Youth with minimum educational qualification",
+      "benefits": "Stipend support, skill development, employment",
+      "documents": ["Educational Certificates", "Aadhar Card", "Bank Details"]
+    },
+    "pradhan_mantri_kaushal_vikas_yojana": {
+      "id": "pradhan_mantri_kaushal_vikas_yojana",
+      "name": "Pradhan Mantri Kaushal Vikas Yojana",
+      "category": "skill_development",
+      "description": "Skill development program for youth",
+      "eligibility": "School/college dropouts and unemployed youth",
+      "benefits": "Free skill training, certification, monetary reward",
+      "documents": ["Aadhar Card", "Educational Certificates", "Bank Details"]
+    },
+    "deen_dayal_upadhyaya_grameen_kaushalya_yojana": {
+      "id": "deen_dayal_upadhyaya_grameen_kaushalya_yojana",
+      "name": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana",
+      "category": "skill_development",
+      "description": "Rural skill development program",
+      "eligibility": "Rural poor youth aged 15-35 years",
+      "benefits": "Skill training, placement guarantee, post-placement support",
+      "documents": ["Aadhar Card", "BPL Certificate", "Age Proof"]
+    },
+    "pradhan_mantri_rojgar_protsahan_yojana": {
+      "id": "pradhan_mantri_rojgar_protsahan_yojana",
+      "name": "Pradhan Mantri Rojgar Protsahan Yojana",
+      "category": "employment",
+      "description": "Employment generation incentive scheme",
+      "eligibility": "New employees earning up to ₹15,000",
+      "benefits": "EPF contribution by government for 3 years",
+      "documents": ["Aadhar Card", "Bank Details", "Employment Contract"]
+    },
+    "self_employment_scheme_for_rehabilitation": {
+      "id": "self_employment_scheme_for_rehabilitation",
+      "name": "Self Employment Scheme for Rehabilitation of Manual Scavengers",
+      "category": "employment",
+      "description": "Rehabilitation support for manual scavengers",
+      "eligibility": "Manual scavengers and their dependents",
+      "benefits": "Capital subsidy, skill development, alternative livelihood",
+      "documents": ["Identity Proof", "Caste Certificate", "Occupation Certificate"]
+    },
+    "swarnajayanti_gram_swarozgar_yojana": {
+      "id": "swarnajayanti_gram_swarozgar_yojana",
+      "name": "Swarnajayanti Gram Swarozgar Yojana",
+      "category": "rural_development",
+      "description": "Rural self-employment program",
+      "eligibility": "Rural BPL families",
+      "benefits": "Credit and subsidy for income generating activities",
+      "documents": ["BPL Certificate", "Aadhar Card", "Bank Details"]
+    },
+    "national_rural_livelihood_mission": {
+      "id": "national_rural_livelihood_mission",
+      "name": "National Rural Livelihood Mission",
+      "category": "rural_development",
+      "description": "Poverty reduction through livelihood enhancement",
+      "eligibility": "Rural poor households",
+      "benefits": "Skill development, financial inclusion, market linkage",
+      "documents": ["BPL Certificate", "Aadhar Card", "Bank Account"]
+    },
+    "pradhan_mantri_gram_sadak_yojana": {
+      "id": "pradhan_mantri_gram_sadak_yojana",
+      "name": "Pradhan Mantri Gram Sadak Yojana",
+      "category": "infrastructure",
+      "description": "Rural road connectivity program",
+      "eligibility": "Unconnected rural habitations",
+      "benefits": "All-weather road connectivity",
+      "documents": ["Village Panchayat Resolution", "Survey Reports"]
+    },
+    "bharatnet_programme": {
+      "id": "bharatnet_programme",
+      "name": "BharatNet Programme",
+      "category": "technology",
+      "description": "Broadband connectivity to rural areas",
+      "eligibility": "Gram Panchayats in rural areas",
+      "benefits": "High-speed broadband connectivity",
+      "documents": ["Panchayat Registration", "Area Survey Reports"]
+    },
+    "pradhan_mantri_fasal_bima_yojana": {
+      "id": "pradhan_mantri_fasal_bima_yojana",
+      "name": "Pradhan Mantri Fasal Bima Yojana",
+      "category": "agriculture",
+      "description": "Crop insurance scheme for farmers",
+      "eligibility": "All farmers growing notified crops",
+      "benefits": "Crop insurance against natural calamities",
+      "documents": ["Land Records", "Crop Details", "Aadhar Card", "Bank Account"]
+    },
+    "soil_health_card_scheme": {
+      "id": "soil_health_card_scheme",
+      "name": "Soil Health Card Scheme",
+      "category": "agriculture",
+      "description": "Soil testing and health monitoring",
+      "eligibility": "All farmers with agricultural land",
+      "benefits": "Free soil testing, customized fertilizer recommendations",
+      "documents": ["Land Ownership Documents", "Aadhar Card"]
+    },
+    "pradhan_mantri_krishi_sinchayee_yojana": {
+      "id": "pradhan_mantri_krishi_sinchayee_yojana",
+      "name": "Pradhan Mantri Krishi Sinchayee Yojana",
+      "category": "agriculture",
+      "description": "Irrigation development scheme",
+      "eligibility": "Farmers and water user associations",
+      "benefits": "Improved irrigation efficiency, water conservation",
+      "documents": ["Land Records", "Water Source Details", "Farmer ID"]
+    },
+    "e_nam_platform": {
+      "id": "e_nam_platform",
+      "name": "e-NAM Platform",
+      "category": "agriculture",
+      "description": "Electronic national agriculture market",
+      "eligibility": "Farmers selling in regulated mandis",
+      "benefits": "Better price discovery, transparent trading",
+      "documents": ["Farmer Registration", "Commodity Details", "Quality Certificates"]
+    },
+    "kisan_credit_card_scheme": {
+      "id": "kisan_credit_card_scheme",
+      "name": "Kisan Credit Card Scheme",
+      "category": "agriculture",
+      "description": "Agricultural credit support system",
+      "eligibility": "Farmers with agricultural land",
+      "benefits": "Flexible credit facility, crop loans",
+      "documents": ["Land Records", "Aadhar Card", "Bank Account", "Income Proof"]
+    },
+    "national_livestock_mission": {
+      "id": "national_livestock_mission",
+      "name": "National Livestock Mission",
+      "category": "livestock",
+      "description": "Sustainable livestock development",
+      "eligibility": "Livestock farmers and entrepreneurs",
+      "benefits": "Breed improvement, feed development, health care",
+      "documents": ["Livestock Ownership Proof", "Aadhar Card", "Bank Details"]
+    },
+    "blue_revolution_scheme": {
+      "id": "blue_revolution_scheme",
+      "name": "Blue Revolution Scheme",
+      "category": "fisheries",
+      "description": "Fisheries development program",
+      "eligibility": "Fishermen, fish farmers, entrepreneurs",
+      "benefits": "Infrastructure development, technology adoption",
+      "documents": ["Fishermen Registration", "Land/Water Body Documents", "Aadhar Card"]
+    },
+    "national_beekeeping_development_board": {
+      "id": "national_beekeeping_development_board",
+      "name": "National Beekeeping Development Board",
+      "category": "agriculture",
+      "description": "Beekeeping promotion and development",
+      "eligibility": "Beekeepers and honey producers",
+      "benefits": "Technical support, equipment subsidy, marketing assistance",
+      "documents": ["Beekeeper Registration", "Training Certificates", "Bank Details"]
+    },
+    "organic_farming_scheme": {
+      "id": "organic_farming_scheme",
+      "name": "Paramparagat Krishi Vikas Yojana",
+      "category": "agriculture",
+      "description": "Organic farming promotion scheme",
+      "eligibility": "Farmers interested in organic farming",
+      "benefits": "Financial assistance, certification support, market linkage",
+      "documents": ["Land Records", "Farmer Registration", "Group Formation Certificate"]
+    },
+    "pradhan_mantri_matsya_sampada_yojana": {
+      "id": "pradhan_mantri_matsya_sampada_yojana",
+      "name": "Pradhan Mantri Matsya Sampada Yojana",
+      "category": "fisheries",
+      "description": "Fisheries sector development scheme",
+      "eligibility": "Fishermen, fish farmers, fisheries cooperatives",
+      "benefits": "Infrastructure development, productivity enhancement",
+      "documents": ["Fishermen ID", "Land Documents", "Project Proposal"]
+    },
+    "rashtriya_gokul_mission": {
+      "id": "rashtriya_gokul_mission",
+      "name": "Rashtriya Gokul Mission",
+      "category": "livestock",
+      "description": "Indigenous cattle breed development",
+      "eligibility": "Cattle breeders and dairy farmers",
+      "benefits": "Breed improvement, infrastructure support",
+      "documents": ["Cattle Ownership Documents", "Breeding Records", "Aadhar Card"]
+    },
+    "national_bamboo_mission": {
+      "id": "national_bamboo_mission",
+      "name": "National Bamboo Mission",
+      "category": "horticulture",
+      "description": "Bamboo sector development program",
+      "eligibility": "Farmers, entrepreneurs, SHGs",
+      "benefits": "Plantation support, processing units, market development",
+      "documents": ["Land Documents", "Project Proposal", "Group Registration"]
+    },
+    "mission_for_integrated_development_of_horticulture": {
+      "id": "mission_for_integrated_development_of_horticulture",
+      "name": "Mission for Integrated Development of Horticulture",
+      "category": "horticulture",
+      "description": "Holistic horticulture development",
+      "eligibility": "Horticulture farmers and entrepreneurs",
+      "benefits": "Area expansion, productivity enhancement, post-harvest management",
+      "documents": ["Land Records", "Crop Plan", "Bank Account Details"]
+    },
+    "rashtriya_krishi_vikas_yojana": {
+      "id": "rashtriya_krishi_vikas_yojana",
+      "name": "Rashtriya Krishi Vikas Yojana",
+      "category": "agriculture",
+      "description": "Agricultural development scheme",
+      "eligibility": "State governments and farming communities",
+      "benefits": "Comprehensive agricultural growth, infrastructure development",
+      "documents": ["State Proposals", "Project Plans", "Implementation Reports"]
+    },
+    "green_revolution_krishonnati_yojana": {
+      "id": "green_revolution_krishonnati_yojana",
+      "name": "Green Revolution - Krishonnati Yojana",
+      "category": "agriculture",
+      "description": "Agricultural productivity enhancement",
+      "eligibility": "Farmers across all categories",
+      "benefits": "Seed support, extension services, technology transfer",
+      "documents": ["Farmer Registration", "Land Records", "Bank Account"]
+    },
+    "national_mission_on_edible_oils": {
+      "id": "national_mission_on_edible_oils",
+      "name": "National Mission on Edible Oils",
+      "category": "agriculture",
+      "description": "Oilseeds production enhancement program",
+      "eligibility": "Oilseed farmers and producer organizations",
+      "benefits": "Quality seed distribution, technology demonstration",
+      "documents": ["Land Records", "Crop History", "Farmer ID"]
+    },
+    "centrally_sponsored_scheme_on_promotion": {
+      "id": "centrally_sponsored_scheme_on_promotion",
+      "name": "Promotion of Millets",
+      "category": "agriculture",
+      "description": "Nutri-cereals promotion scheme",
+      "eligibility": "Millet farmers and consumer groups",
+      "benefits": "Production support, market promotion, nutritional awareness",
+      "documents": ["Farmer Registration", "Cultivation Records", "Group Membership"]
+    },
+    "sub_mission_on_agricultural_mechanization": {
+      "id": "sub_mission_on_agricultural_mechanization",
+      "name": "Sub Mission on Agricultural Mechanization",
+      "category": "agriculture",
+      "description": "Farm mechanization promotion",
+      "eligibility": "Farmers, custom hiring centers, FPOs",
+      "benefits": "Machinery subsidy, custom hiring services",
+      "documents": ["Land Records", "Machinery Purchase Invoice", "Bank Details"]
+    },
+    "national_mission_for_sustainable_agriculture": {
+      "id": "national_mission_for_sustainable_agriculture",
+      "name": "National Mission for Sustainable Agriculture",
+      "category": "agriculture",
+      "description": "Climate resilient agriculture promotion",
+      "eligibility": "Farmers adopting sustainable practices",
+      "benefits": "Technology support, capacity building, resource conservation",
+      "documents": ["Farmer ID", "Practice Adoption Certificate", "Land Documents"]
+    },
+    "integrated_scheme_for_agricultural_marketing": {
+      "id": "integrated_scheme_for_agricultural_marketing",
+      "name": "Integrated Scheme for Agricultural Marketing",
+      "category": "agriculture",
+      "description": "Agricultural marketing infrastructure development",
+      "eligibility": "Farmers, FPOs, private entrepreneurs",
+      "benefits": "Market infrastructure, price support, post-harvest facilities",
+      "documents": ["Project Proposal", "Land Documents", "Registration Certificate"]
+    },
+    "pradhan_mantri_annadata_aay_sanrakshan_abhiyan": {
+      "id": "pradhan_mantri_annadata_aay_sanrakshan_abhiyan",
+      "name": "PM-AASHA Scheme",
+      "category": "agriculture",
+      "description": "Farmer income protection scheme",
+      "eligibility": "Farmers growing notified crops",
+      "benefits": "Minimum support price, price support, market intervention",
+      "documents": ["Crop Registration", "Land Records", "Bank Account", "Aadhar Card"]
+    },
+    "formation_and_promotion_of_fpos": {
+      "id": "formation_and_promotion_of_fpos",
+      "name": "Formation and Promotion of FPOs",
+      "category": "agriculture",
+      "description": "Farmer Producer Organization development",
+      "eligibility": "Small and marginal farmers",
+      "benefits": "Collective farming, better market access, technical support",
+      "documents": ["Farmer Membership", "FPO Registration", "Business Plan"]
+    },
+    "agriculture_infrastructure_fund": {
+      "id": "agriculture_infrastructure_fund",
+      "name": "Agriculture Infrastructure Fund",
+      "category": "agriculture",
+      "description": "Post-harvest infrastructure financing",
+      "eligibility": "Farmers, FPOs, agri-entrepreneurs",
+      "benefits": "Interest subvention, credit guarantee, infrastructure development",
+      "documents": ["Project Proposal", "Financial Statements", "Land Documents"]
+    },
+    "micro_irrigation_fund": {
+      "id": "micro_irrigation_fund",
+      "name": "Micro Irrigation Fund",
+      "category": "agriculture",
+      "description": "Water efficient irrigation promotion",
+      "eligibility": "State governments for irrigation projects",
+      "benefits": "Financial support for micro irrigation systems",
+      "documents": ["State Project Proposal", "Irrigation Plan", "Beneficiary List"]
+    },
+    "national_mission_on_natural_farming": {
+      "id": "national_mission_on_natural_farming",
+      "name": "National Mission on Natural Farming",
+      "category": "agriculture",
+      "description": "Chemical-free farming promotion",
+      "eligibility": "Farmers adopting natural farming",
+      "benefits": "Input support, training, certification assistance",
+      "documents": ["Farmer Registration", "Training Certificate", "Land Records"]
+    },
+    "digital_agriculture_mission": {
+      "id": "digital_agriculture_mission",
+      "name": "Digital Agriculture Mission",
+      "category": "agriculture",
+      "description": "Technology integration in agriculture",
+      "eligibility": "Farmers, agri-tech companies, institutions",
+      "benefits": "Digital platforms, precision agriculture, data analytics",
+      "documents": ["Technology Adoption Plan", "Farmer Registration", "Implementation Strategy"]
+    },
+    "pradhan_mantri_formalisation_of_micro_food_processing": {
+      "id": "pradhan_mantri_formalisation_of_micro_food_processing",
+      "name": "PM Formalisation of Micro Food Processing Enterprises",
+      "category": "food_processing",
+      "description": "Micro food processing units support",
+      "eligibility": "Individual entrepreneurs, FPOs, SHGs",
+      "benefits": "Credit linked subsidy, skill development, marketing support",
+      "documents": ["Business Plan", "Aadhar Card", "Bank Account", "Training Certificate"]
+    },
+    "operation_greens_scheme": {
+      "id": "operation_greens_scheme",
+      "name": "Operation Greens Scheme",
+      "category": "agriculture",
+      "description": "Horticulture value chain development",
+      "eligibility": "FPOs, cooperatives, processing companies",
+      "benefits": "Supply chain infrastructure, market linkage, price stabilization",
+      "documents": ["Organization Registration", "Value Chain Proposal", "Financial Plan"]
+    },
+    "centrally_sponsored_scheme_beekeeping_development": {
+      "id": "centrally_sponsored_scheme_beekeeping_development",
+      "name": "National Beekeeping and Honey Mission",
+      "category": "agriculture",
+      "description": "Scientific beekeeping promotion",
+      "eligibility": "Beekeepers, entrepreneurs, institutions",
+      "benefits": "Equipment subsidy, training, honey processing units",
+      "documents": ["Beekeeper Registration", "Training Records", "Equipment Purchase"]
+    },
+    "pradhan_mantri_kisan_mandhan_yojana": {
+      "id": "pradhan_mantri_kisan_mandhan_yojana",
+      "name": "Pradhan Mantri Kisan Mandhan Yojana",
+      "category": "pension",
+      "description": "Pension scheme for farmers",
+      "eligibility": "Small and marginal farmers aged 18-40",
+      "benefits": "Monthly pension of ₹3,000 after 60 years",
+      "documents": ["Aadhar Card", "Land Records", "Bank Account", "Age Proof"]
+    },
+    "kisan_rail_scheme": {
+      "id": "kisan_rail_scheme",
+      "name": "Kisan Rail Scheme",
+      "category": "agriculture",
+      "description": "Dedicated freight trains for agricultural products",
+      "eligibility": "Farmers, FPOs, agricultural cooperatives",
+      "benefits": "Fast transportation, reduced logistics cost, better market access",
+      "documents": ["Consignment Details", "Quality Certificates", "Transport Agreement"]
+    },
+    "kisan_udan_scheme": {
+      "id": "kisan_udan_scheme",
+      "name": "Kisan Udan Scheme",
+      "category": "agriculture",
+      "description": "Air cargo transportation for agricultural products",
+      "eligibility": "Farmers producing perishable commodities",
+      "benefits": "Subsidized air transportation, international market access",
+      "documents": ["Product Certification", "Export Documentation", "Farmer Registration"]
+    }
+  }
+}

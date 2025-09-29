@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Officer Approval</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container { max-width: 900px; margin: 0 auto; padding: 40px 0; }
+        .admin-header { text-align: center; margin-bottom: 2rem; }
+        .officer-table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+        .officer-table th, .officer-table td { padding: 12px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        .officer-table th { background: #f1f5f9; }
+        .approve-btn { background: #10b981; color: #fff; border: none; border-radius: 6px; padding: 6px 16px; cursor: pointer; }
+        .approve-btn:disabled { background: #cbd5e1; color: #6b7280; cursor: not-allowed; }
+        .verified-badge { color: #10b981; font-weight: 600; }
+        .pending-badge { color: #f59e0b; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title"><a href="admin.html">Admin Panel</a></h1>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="officer.html" class="nav-link">Officer Dashboard</a>
+                <button id="logoutBtn" class="nav-link logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1>Officer Approval</h1>
+                <p>Review and approve registered officers</p>
+            </div>
+            <table class="officer-table" id="officerTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Registration Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Officers will be loaded here -->
+                </tbody>
+            </table>
+            <div id="loading" class="loading" style="display:none;">
+                <div class="spinner"></div>
+                <p>Loading officers...</p>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Public Welfare Scheme Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOfficers();
+            setupLogout();
+        });
+
+        async function loadOfficers() {
+            document.getElementById('loading').style.display = 'block';
+            const officersRef = db.ref('users');
+            const snapshot = await officersRef.orderByChild('role').equalTo('officer').once('value');
+            const officers = snapshot.val() || {};
+            const tbody = document.querySelector('#officerTable tbody');
+            tbody.innerHTML = '';
+            Object.entries(officers).forEach(([uid, officer]) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${officer.name || ''}</td>
+                    <td>${officer.email || ''}</td>
+                    <td>${officer.phone || ''}</td>
+                    <td>${officer.createdAt ? new Date(officer.createdAt).toLocaleDateString() : ''}</td>
+                    <td>
+                        ${officer.verified ? '<span class="verified-badge">Verified</span>' : '<span class="pending-badge">Pending</span>'}
+                    </td>
+                    <td>
+                        <button class="approve-btn" ${officer.verified ? 'disabled' : ''} onclick="approveOfficer('${uid}')">
+                            Approve
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        window.approveOfficer = async function(uid) {
+            try {
+                await db.ref('users/' + uid).update({ verified: true, updatedAt: Date.now() });
+                alert('Officer approved successfully!');
+                loadOfficers();
+            } catch (error) {
+                alert('Error approving officer. Please try again.');
+            }
+        };
+
+        function setupLogout() {
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', async () => {
+                    try {
+                        await auth.signOut();
+                        window.location.href = 'index.html';
+                    } catch (error) {
+                        console.error('Error signing out:', error);
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

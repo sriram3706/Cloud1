@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Public Welfare Tracker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #667eea;
+            --secondary: #f093fb;
+            --accent: #4facfe;
+            --dark: #1a1a2e;
+            --light: #ffffff;
+            --card: #f8f9fa;
+            --card-border: #e5e7eb;
+            --text-main: #22223b;
+            --text-secondary: #6b7280;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background:white;
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+        .nav-title:hover { transform: scale(1.05); }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            transition: right 0.3s, opacity 0.3s;
+        }
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            background: none;
+            border: none;
+        }
+        .nav-link.btn {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 8px;
+            padding: 0.7rem 1.2rem;
+            border: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .nav-link.btn-secondary {
+            background: var(--secondary);
+            color: #fff;
+        }
+        .nav-link:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .nav-link.btn:hover, .nav-link.btn-secondary:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary);
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 64px;
+                right: -300px;
+                width: 250px;
+                background: var(--card);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                border-radius: 0 0 12px 12px;
+                padding: 1rem 2rem;
+                z-index: 1001;
+                opacity: 0;
+            }
+            .nav-links.active {
+                display: flex;
+                right: 0;
+                opacity: 1;
+            }
+            .hamburger {
+                display: block;
+            }
+        }
+        .main-content {
+            padding-top: 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            background: var(--light);
+        }
+        .dashboard-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .dashboard-header {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .dashboard-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        .dashboard-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+        .dashboard-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .dashboard-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1rem;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--primary);
+            border-radius: 8px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: background 0.2s;
+            border: none;
+        }
+        .action-btn:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+        .action-icon {
+            font-size: 1.5rem;
+        }
+        .recent-applications {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .recent-app-item {
+            background: #fff;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--card-border);
+        }
+        .app-info h4 {
+            margin: 0 0 0.2rem 0;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+        .app-date {
+            color: var(--text-secondary);
+            font-size: 0.95em;
+        }
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            background: var(--accent);
+            color: white;
+        }
+        .status-applied { background: #f59e0b; }
+        .status-verified { background: #3b82f6; }
+        .status-approved { background: #10b981; }
+        .status-rejected { background: #ef4444; }
+        .no-results {
+            color: var(--text-secondary);
+            text-align: center;
+            font-style: italic;
+            padding: 1.5rem 0;
+        }
+        .loading-placeholder {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+        .btn {
+            padding: 0.9rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.2s, color 0.2s;
+            border: none;
+            display: inline-block;
+            min-width: 150px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn:hover { background: var(--accent); color: #fff; }
+        .footer {
+            background: var(--card);
+            border-top: 1px solid var(--card-border);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer p { color: var(--text-secondary); }
+        @media (max-width: 900px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .dashboard-header { padding: 1.5rem 0.7rem; }
+            .main-content { padding-top: 70px; }
+            .dashboard-card { padding: 1.2rem 0.7rem; }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--card); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title"><a href="dashboard.html" style="text-decoration:none;">Public Welfare Tracker</a></h1>
+            <button class="hamburger" id="hamburgerBtn">&#9776;</button>
+            <div class="nav-links" id="navLinks">
+                <a href="schemes.html" class="nav-link btn">Schemes</a>
+                <a href="status.html" class="nav-link btn">Status</a>
+                <a href="profile.html" class="nav-link btn">Profile</a>
+                <button id="logoutBtn" class="nav-link btn btn-secondary logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Welcome, <span id="userName">User</span></h1>
+                <p>Manage your welfare scheme applications and track their progress</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>My Applications</h3>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalApplications">0</span>
+                            <span class="stat-label">Total Applications</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="approvedApplications">0</span>
+                            <span class="stat-label">Approved</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="pendingApplications">0</span>
+                            <span class="stat-label">Pending</span>
+                        </div>
+                    </div>
+                    <a href="status.html" class="btn btn-primary">View All Applications</a>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <a href="schemes.html" class="action-btn">
+                            <span class="action-icon">📋</span>
+                            Browse Schemes
+                        </a>
+                        <a href="apply.html" class="action-btn">
+                            <span class="action-icon">➕</span>
+                            New Application
+                        </a>
+                        <a href="ai.html" class="action-btn">
+                            <span class="action-icon">🤖</span>
+                            Try AI Assistant
+                        </a>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Recent Applications</h3>
+                    <div id="recentApplications" class="recent-applications">
+                        <div class="loading-placeholder">Loading applications...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Public Welfare Scheme Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Hamburger menu toggle for mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navLinks = document.getElementById('navLinks');
+            hamburgerBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+            // Hide nav-links when clicking outside
+            document.addEventListener('click', function(e) {
+                if (
+                    navLinks.classList.contains('active') &&
+                    !navLinks.contains(e.target) &&
+                    e.target !== hamburgerBtn
+                ) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

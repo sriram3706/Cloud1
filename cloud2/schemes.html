@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schemes - Public Welfare Tracker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #667eea;
+            --secondary: #f093fb;
+            --accent: #4facfe;
+            --card: #f8f9fa;
+            --card-border: #e5e7eb;
+            --text-main: #22223b;
+            --text-secondary: #6b7280;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #fff;
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+        .nav-title:hover { transform: scale(1.05); }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            transition: right 0.3s, opacity 0.3s;
+        }
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            background: none;
+            border: none;
+        }
+        .nav-link:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .main-content { padding-top: 100px; min-height: 100vh; background: #fff; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .page-header {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        .filters {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+        }
+        .filter-group label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        .filter-group input,
+        .filter-group select {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: #fff;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .filter-group input:focus,
+        .filter-group select:focus { border: 1.5px solid #667eea; }
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+        .scheme-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform 0.2s;
+        }
+        .scheme-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .scheme-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        .scheme-category {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.7rem;
+        }
+        .scheme-description {
+            color: var(--text-secondary);
+            margin-bottom: 0.7rem;
+            line-height: 1.6;
+        }
+        .scheme-details p {
+            margin-bottom: 0.5rem;
+            font-size: 0.97rem;
+        }
+        .btn {
+            padding: 0.9rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.2s, color 0.2s;
+            border: none;
+            display: inline-block;
+            min-width: 150px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn:hover { background: var(--accent); color: #fff; }
+        .loading-placeholder {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+        .no-results {
+            color: var(--text-secondary);
+            text-align: center;
+            font-style: italic;
+            padding: 1.5rem 0;
+        }
+        .footer {
+            background: var(--card);
+            border-top: 1px solid var(--card-border);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer p { color: var(--text-secondary); }
+        @media (max-width: 900px) {
+            .schemes-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: fixed;
+                top: 64px;
+                right: -300px;
+                width: 250px;
+                background: var(--card);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                border-radius: 0 0 12px 12px;
+                padding: 1rem 2rem;
+                z-index: 1001;
+                opacity: 0;
+            }
+            .nav-links.active {
+                display: flex;
+                right: 0;
+                opacity: 1;
+            }
+            .hamburger {
+                display: block;
+            }
+            .page-header { padding: 1.5rem 0.7rem; }
+            .main-content { padding-top: 70px; }
+            .scheme-card { padding: 1.2rem 0.7rem; }
+            .filters { flex-direction: column; gap: 1rem; }
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        @media (max-width: 600px) {
+            .page-header { padding: 1.5rem 0.7rem; }
+            .main-content { padding-top: 70px; }
+            .scheme-card { padding: 1.2rem 0.7rem; }
+            .filters { flex-direction: column; gap: 1rem; }
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+                background: none;
+                border: none;
+                color: var(--primary);
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--card); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title"><a href="dashboard.html" style="text-decoration:none;">Public Welfare Tracker</a></h1>
+            <button class="hamburger" id="hamburgerBtn">&#9776;</button>
+            <div class="nav-links" id="navLinks">
+                <a href="schemes.html" class="nav-link btn">Schemes</a>
+                <a href="status.html" class="nav-link btn">Status</a>
+                <a href="profile.html" class="nav-link btn">Profile</a>
+                <button id="logoutBtn" class="nav-link btn btn-secondary logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Available Schemes</h1>
+                <p>Browse and apply for welfare schemes that match your eligibility</p>
+            </div>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="housing">Housing</option>
+                        <option value="employment">Employment</option>
+                        <option value="agriculture">Agriculture</option>
+                        <option value="financial_inclusion">Financial Inclusion</option>
+                        <option value="savings">Savings</option>
+                        <option value="pension">Pension</option>
+                        <option value="sanitation">Sanitation</option>
+                        <option value="energy">Energy</option>
+                        <option value="skill_development">Skill Development</option>
+                        <option value="technology">Technology</option>
+                        <option value="micro_finance">Micro Finance</option>
+                        <option value="entrepreneurship">Entrepreneurship</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="maternal_health">Maternal Health</option>
+                        <option value="food_security">Food Security</option>
+                        <option value="child_development">Child Development</option>
+                        <option value="rural_development">Rural Development</option>
+                        <option value="infrastructure">Infrastructure</option>
+                        <option value="livestock">Livestock</option>
+                        <option value="fisheries">Fisheries</option>
+                        <option value="horticulture">Horticulture</option>
+                        <option value="girl_child">Girl Child</option>
+                        <option value="food_processing">Food Processing</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchInput">Search</label>
+                    <input type="text" id="searchInput" placeholder="Search schemes...">
+                </div>
+            </div>
+            <div id="schemesGrid" class="schemes-grid">
+                <div class="loading-placeholder">Loading schemes...</div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Public Welfare Scheme Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Schemes page functionality
+        let schemes = [];
+        let filteredSchemes = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSchemes();
+            setupFilters();
+        });
+
+        async function loadSchemes() {
+            try {
+                // Load schemes from Realtime Database
+                const snapshot = await db.ref('schemes').once('value');
+                const schemesObj = snapshot.val() || {};
+                schemes = Object.keys(schemesObj).map(id => ({
+                    id,
+                    ...schemesObj[id]
+                }));
+                filteredSchemes = [...schemes];
+                renderSchemes();
+            } catch (error) {
+                console.error('Error loading schemes:', error);
+                const grid = document.getElementById('schemesGrid');
+                if (grid) {
+                    grid.innerHTML = '<p class="error">Error loading schemes. Please try again.</p>';
+                }
+            }
+        }
+
+        function renderSchemes() {
+            const grid = document.getElementById('schemesGrid');
+            if (!grid) return;
+
+            if (filteredSchemes.length === 0) {
+                grid.innerHTML = '<p class="no-results">No schemes found matching your criteria.</p>';
+                return;
+            }
+
+            grid.innerHTML = filteredSchemes.map(scheme => `
+                <div class="scheme-card">
+                    <h3>${scheme.name}</h3>
+                    <p class="scheme-category">${scheme.category}</p>
+                    <p class="scheme-description">${scheme.description}</p>
+                    <div class="scheme-details">
+                        <p><strong>Eligibility:</strong> ${scheme.eligibility}</p>
+                        <p><strong>Benefits:</strong> ${scheme.benefits}</p>
+                        <p><strong>Documents Required:</strong> ${Array.isArray(scheme.documents) ? scheme.documents.join(', ') : scheme.documents}</p>
+                    </div>
+                    <a href="apply.html?scheme=${scheme.id}" class="btn btn-primary">Apply Now</a>
+                </div>
+            `).join('');
+        }
+
+        function setupFilters() {
+            const categoryFilter = document.getElementById('categoryFilter');
+            const searchInput = document.getElementById('searchInput');
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', filterSchemes);
+            }
+            if (searchInput) {
+                searchInput.addEventListener('input', filterSchemes);
+            }
+        }
+
+        function filterSchemes() {
+            const category = document.getElementById('categoryFilter').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+
+            filteredSchemes = schemes.filter(scheme => {
+                const matchesCategory = !category || scheme.category === category;
+                const matchesSearch = !search || 
+                    scheme.name.toLowerCase().includes(search) ||
+                    scheme.description.toLowerCase().includes(search);
+                
+                return matchesCategory && matchesSearch;
+            });
+
+            renderSchemes();
+        }
+
+        // Hamburger menu toggle for mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navLinks = document.getElementById('navLinks');
+            hamburgerBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+            document.addEventListener('click', function(e) {
+                if (
+                    navLinks.classList.contains('active') &&
+                    !navLinks.contains(e.target) &&
+                    e.target !== hamburgerBtn
+                ) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+    </script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(26, 26, 46, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(26, 26, 46, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>

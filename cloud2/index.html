@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Welfare Scheme Tracker</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #f093fb;
+            --accent: #4facfe;
+            --card: #f8f9fa;
+            --card-border: #e5e7eb;
+            --text-main: #22223b;
+            --text-secondary: #6b7280;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #fff;
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-title:hover { transform: scale(1.05); }
+
+        .nav-links { display: flex; gap: 2rem; }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            background: none;
+            border: none;
+        }
+
+        .nav-link.btn {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 8px;
+            padding: 0.7rem 1.2rem;
+            border: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .nav-link.btn-secondary {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .nav-link.btn:hover, .nav-link.btn-secondary:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary);
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        .main-content {
+            padding-top: 80px;
+            background: #fff;
+        }
+
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin: 2rem auto 0 auto;
+            max-width: 900px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background 0.2s, color 0.2s;
+            border: none;
+            display: inline-block;
+            min-width: 150px;
+            text-align: center;
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .btn:hover { background: var(--accent); color: #fff; }
+
+        .features {
+            padding: 5rem 0 2rem 0;
+            position: relative;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            border-color: var(--accent);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: var(--card);
+            border-top: 1px solid var(--card-border);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer p { color: var(--text-secondary); }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                right: 0;
+                background: var(--card);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                border-radius: 0 0 12px 12px;
+                padding: 1rem 2rem;
+                z-index: 1001;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links { gap: 1rem; }
+
+            .hero { min-height: 60vh; padding: 2rem 0; }
+
+            .hero-buttons { flex-direction: column; align-items: center; }
+
+            .btn { width: 100%; max-width: 250px; }
+
+            .feature-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+
+            .features h2 { font-size: 2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-title { font-size: 1.2rem; }
+
+            .hero-content { padding: 1rem; }
+
+            .hero-content h1 { font-size: 2rem; }
+
+            .hero-content p { font-size: 1rem; }
+
+            .container { padding: 0 1rem; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+
+        ::-webkit-scrollbar-track { background: var(--card); }
+
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title" style="color:#667eea;">Public Welfare Tracker</h1>
+        </div>
+    </nav>
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Public Welfare Scheme Tracker</h1>
+                <p>Track your welfare scheme applications, check status, and manage documents all in one place with our modern, secure platform.</p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn btn-primary">Get Started</a>
+                    <a href="register.html" class="btn btn-secondary">Create Account</a>
+                </div>
+            </div>
+        </section>
+        <section class="features">
+            <div class="container">
+                <h2>Platform Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Apply for Schemes</h3>
+                        <p>Browse and apply for various welfare schemes with our intuitive, step-by-step application process designed for simplicity and efficiency.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Track Applications</h3>
+                        <p>Monitor your application status in real-time with detailed progress tracking from submission to final approval notification.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Document Management</h3>
+                        <p>Upload, organize, and manage all required documents securely in the cloud with advanced encryption and backup systems.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Submit Grievances</h3>
+                        <p>Report issues or concerns through our dedicated grievance system with guaranteed response times and resolution tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Public Welfare Scheme Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    <script>
+        // Simple scroll effect for navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(26, 26, 46, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(26, 26, 46, 0.8)';
+            }
+        });
+
+        // Hamburger menu toggle for mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navLinks = document.getElementById('navLinks');
+            hamburgerBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+        });
+
+        // Animate all feature cards together ("whole mode") when any card enters viewport
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const cards = document.querySelectorAll('.feature-card');
+        cards.forEach(card => {
+            card.style.animationPlayState = 'paused';
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                cards.forEach(card => {
+                    card.style.animationPlayState = 'running';
+                });
+                observer.disconnect(); // Only trigger once
+            }
+        }, observerOptions);
+
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Scheme Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .app-container {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: #7b7b7b;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .header-info h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .header-info p {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    .chat-area {
+      flex: 1;
+      background: #ffffff;
+      overflow-y: auto;
+      padding: 0;
+      position: relative;
+    }
+
+    .chat-area::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-area::-webkit-scrollbar-thumb {
+      background: #cccccc;
+      border-radius: 3px;
+    }
+
+    .messages-container {
+      padding: 20px;
+      min-height: 100%;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      display: flex;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message.user {
+      justify-content: flex-end;
+    }
+
+    .message.ai {
+      justify-content: flex-start;
+    }
+
+    .message-bubble {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.4;
+      position: relative;
+    }
+
+    .message.user .message-bubble {
+      background: #dcf8c6;
+      color: #333;
+      border-bottom-right-radius: 5px;
+      margin-left: auto;
+    }
+
+    .message.ai .message-bubble {
+      background: #f0f0f0;
+      color: #333;
+      border-bottom-left-radius: 5px;
+    }
+
+    .input-container {
+      background: #f0f0f0;
+      padding: 10px 15px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      background: white;
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      padding: 8px 15px;
+      min-height: 40px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .message-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      background: transparent;
+      resize: none;
+      max-height: 100px;
+      min-height: 24px;
+      line-height: 1.4;
+    }
+
+    .send-button {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: none;
+      background: #25d366;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+    }
+
+    .send-button:hover:not(:disabled) {
+      background: #1eb757;
+      transform: scale(1.05);
+    }
+
+    .send-button:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .loader {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #f0f0f0;
+      border-radius: 18px;
+      border-bottom-left-radius: 5px;
+      max-width: 75%;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #999;
+      animation: typing 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes typing {
+      0%, 80%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+      }
+      40% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid #e0e0e0;
+      border-top: 3px solid #25d366;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .error-message {
+      background: #ffebee;
+      color: #c62828;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px;
+      border-left: 4px solid #c62828;
+    }
+
+    /* Bold text formatting */
+    .message-bubble strong {
+      font-weight: 700;
+      color: #1a5a96;
+    }
+
+    .online-status {
+      color: #25d366;
+      font-size: 12px;
+    }
+  </style>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBj11tH2eqX4uoz39a4MzG6FjZe1dN_UVM",
+      authDomain: "aptiverse-317a8.firebaseapp.com",
+      projectId: "aptiverse-317a8",
+      storageBucket: "aptiverse-317a8.appspot.com",
+      messagingSenderId: "593343088993",
+      appId: "1:593343088993:android:c8fda24206896023b99d20",
+      databaseURL: "https://aptiverse-317a8-default-rtdb.firebaseio.com"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="header-avatar">🏛️</div>
+      <div class="header-info">
+        <h1>AI Scheme Assistant</h1>
+        <p class="online-status">● Online</p>
+      </div>
+    </div>
+    
+    <div class="chat-area" id="chatArea">
+      <div class="messages-container" id="messagesContainer"></div>
+    </div>
+    
+    <div class="input-container">
+      <div class="input-wrapper">
+        <textarea
+          class="message-input"
+          id="messageInput"
+          placeholder="Type a message..."
+          rows="1"
+        ></textarea>
+      </div>
+      <button class="send-button" id="sendButton">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const chatArea = document.getElementById('chatArea');
+    const messagesContainer = document.getElementById('messagesContainer');
+    const messageInput = document.getElementById('messageInput');
+    const sendButton = document.getElementById('sendButton');
+
+    let schemeData = {};
+    let dataLoaded = false;
+
+    // Format text with **bold** markers
+    function formatMessage(text) {
+      return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function addMessage(text, isUser = false) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+      
+      const bubble = document.createElement('div');
+      bubble.className = 'message-bubble';
+      bubble.innerHTML = formatMessage(text);
+      
+      messageDiv.appendChild(bubble);
+      messagesContainer.appendChild(messageDiv);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function showTyping() {
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'message ai';
+      typingDiv.id = 'typing-indicator';
+      
+      const typingBubble = document.createElement('div');
+      typingBubble.className = 'typing-indicator';
+      typingBubble.innerHTML = `
+        <span>AI is typing</span>
+        <div class="typing-dots">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+      
+      typingDiv.appendChild(typingBubble);
+      messagesContainer.appendChild(typingDiv);
+      chatArea.scrollTop = chatArea.scrollHeight;
+      
+      return typingDiv;
+    }
+
+    function removeTyping() {
+      const typing = document.getElementById('typing-indicator');
+      if (typing) typing.remove();
+    }
+
+    function showLoader() {
+      messagesContainer.innerHTML = `
+        <div class="loader">
+          <div class="spinner"></div>
+          <div style="color: #666; margin-top: 10px;">Loading schemes data...</div>
+        </div>
+      `;
+    }
+
+    function showError(message) {
+      messagesContainer.innerHTML = `<div class="error-message">${message}</div>`;
+    }
+
+    function fetchSchemes() {
+      showLoader();
+      db.ref('schemes').once('value')
+        .then(snapshot => {
+          schemeData = snapshot.val() || {};
+          dataLoaded = true;
+          messagesContainer.innerHTML = '';
+          addMessage('Hello! I can help you with information about **government schemes**. What would you like to know?');
+        })
+        .catch(err => {
+          console.error('Firebase error:', err);
+          showError('Failed to load schemes data. Please check your internet connection.');
+        });
+    }
+
+    function generateResponse(query, schemes) {
+      const lowerQuery = query.toLowerCase();
+      
+      // Handle general questions about schemes
+      if (lowerQuery.includes('what is scheme') || lowerQuery.includes('what are scheme')) {
+        return `**Government schemes** are programs launched by the government to provide various benefits and services to citizens. These include:\n\n• **Social welfare** programs\n• **Financial assistance** schemes\n• **Healthcare** initiatives\n• **Education** support programs\n• **Employment** generation schemes\n• **Rural development** projects\n\nYou can ask me about specific schemes like "farmers scheme", "education scheme", or "health scheme" for detailed information.`;
+      }
+
+      // Search for relevant schemes
+      const responses = [];
+      const searchTerms = [
+        'farmer', 'agriculture', 'crop', 'kisan',
+        'education', 'student', 'scholarship',
+        'health', 'medical', 'insurance',
+        'employment', 'job', 'skill',
+        'women', 'girl', 'lady',
+        'child', 'anganwadi', 'nutrition'
+      ];
+
+      Object.keys(schemes).forEach(schemeKey => {
+        const scheme = schemes[schemeKey];
+        if (typeof scheme === 'object') {
+          const schemeText = JSON.stringify(scheme).toLowerCase();
+          const keyLower = schemeKey.toLowerCase();
+          
+          // Check direct match
+          if (schemeText.includes(lowerQuery) || 
+              lowerQuery.includes(keyLower) ||
+              keyLower.includes(lowerQuery)) {
+            responses.push({ name: schemeKey, data: scheme, priority: 1 });
+          }
+          // Check category match
+          else {
+            for (let term of searchTerms) {
+              if (lowerQuery.includes(term) && (schemeText.includes(term) || keyLower.includes(term))) {
+                responses.push({ name: schemeKey, data: scheme, priority: 2 });
+                break;
+              }
+            }
+          }
+        }
+      });
+
+      if (responses.length === 0) {
+        return `I couldn't find specific information about "${query}" in our schemes database. \n\nTry asking about:\n• **Farmer schemes**\n• **Education schemes**\n• **Health schemes**\n• **Women empowerment**\n• **Child welfare**\n\nOr ask "**what is scheme**" for general information.`;
+      }
+
+      // Sort by priority and limit results
+      responses.sort((a, b) => a.priority - b.priority);
+      const limitedResponses = responses.slice(0, 5);
+
+      let response = `Found **${responses.length}** relevant scheme(s):\n\n`;
+      
+      limitedResponses.forEach((item) => {
+        response += `**${item.name.replace(/_/g, ' ').toUpperCase()}**\n`;
+        
+        if (item.data.description) {
+          response += `${item.data.description}\n`;
+        }
+        
+        if (item.data.eligibility) {
+          response += `**Eligibility:** ${item.data.eligibility}\n`;
+        }
+        
+        if (item.data.benefits) {
+          response += `**Benefits:** ${item.data.benefits}\n`;
+        }
+        
+        response += '\n';
+      });
+
+      return response.trim();
+    }
+
+    // Auto-resize textarea
+    messageInput.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+    });
+
+    // Handle form submission
+    function handleSend() {
+      const query = messageInput.value.trim();
+      if (!query || !dataLoaded) return;
+
+      addMessage(query, true);
+      messageInput.value = '';
+      messageInput.style.height = 'auto';
+      sendButton.disabled = true;
+
+      const typingDiv = showTyping();
+
+      setTimeout(() => {
+        removeTyping();
+        const response = generateResponse(query, schemeData);
+        addMessage(response);
+        sendButton.disabled = false;
+        messageInput.focus();
+      }, 1500);
+    }
+
+    sendButton.addEventListener('click', handleSend);
+
+    messageInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+
+    // Initialize
+    fetchSchemes();
+  </script>
+</body>
+</html>
